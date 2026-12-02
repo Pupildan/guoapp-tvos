@@ -1,16 +1,20 @@
-name: Build tvOS packages (branch)
+name: Build tvOS unsigned ipa
 
-# 分支构建：不发布 Release，只把未签名 IPA 作为 Artifact 上传，方便在合入 main 前先验证。
-# 两个版本都构建：真果鉴（全部站源）与火龙果短剧（仅红果）。在 Actions 页手动触发即可。
+# push 到 main 即自动构建，产出未签名 IPA 作为 Artifact（参考 swiftfin-fnos 流水线）。
+# 不发布 Release、不要求 bump 版本号，任何 main 上的提交都会出包。
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
 
 permissions:
   contents: read
 
 concurrency:
-  group: tvos-branch-${{ github.ref }}
+  group: tvos-push-${{ github.sha }}
   cancel-in-progress: true
 
 env:
