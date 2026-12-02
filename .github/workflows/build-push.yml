@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: tvos-push-${{ github.sha }}
-  cancel-in-progress: true
+  # 不开 cancel-in-progress：同分支连续 push 会把还在排队的 run 取消掉，导致永远出不了包。
 
 env:
   GOPROXY: https://proxy.golang.org,direct
