@@ -228,19 +228,31 @@ struct SettingsView: View {
                 if index > 0 {
                     TVSettingDivider()
                 }
-                TVSettingRow {
+                let isSelected = site.id == appState.selectedSource
+                TVSettingRow(isSelected: isSelected) {
                     appState.selectedSource = site.id
                 } label: {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 5) {
+                    HStack(spacing: 18) {
+                        // 左侧强调色竖条 + 名称高亮：一眼看出当前在用哪个站源。
+                        RoundedRectangle(cornerRadius: 3, style: .continuous)
+                            .fill(isSelected ? TVTheme.accent : TVTheme.textPrimary.opacity(0.12))
+                            .frame(width: 6, height: 52)
+                        VStack(alignment: .leading, spacing: 6) {
                             Text(site.name)
-                                .font(.system(size: TVTheme.TextSize.body, weight: .medium))
+                                .font(.system(size: TVTheme.TextSize.body, weight: isSelected ? .bold : .medium))
+                                .foregroundColor(TVTheme.textPrimary)
                             Text(site.description)
-                                .font(.system(size: TVTheme.TextSize.caption2))
+                                .font(.system(size: TVTheme.TextSize.caption))
                                 .foregroundColor(TVTheme.textSecondary)
                         }
                         Spacer()
-                        if site.id == appState.selectedSource {
+                        if isSelected {
+                            Text("当前")
+                                .font(.system(size: TVTheme.TextSize.caption2, weight: .semibold))
+                                .foregroundColor(TVTheme.textPrimary)
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 5)
+                                .background(Capsule().fill(TVTheme.accent))
                             Image(systemName: "checkmark.circle.fill")
                                 .font(.system(size: TVTheme.TextSize.body))
                                 .foregroundColor(TVTheme.accent)

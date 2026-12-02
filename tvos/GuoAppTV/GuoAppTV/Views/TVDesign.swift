@@ -482,7 +482,10 @@ struct TVSettingGroup<Content: View>: View {
 }
 
 /// 设置行容器：整行可聚焦，焦点时整行提亮（Apple TV 设置风格）。
+/// `isSelected` 标记当前生效的选项（如「站源」里正在使用的站源）：底色换成强调色淡化版，
+/// 与焦点时的白色提亮区分开，这样当前项和只是路过的焦点不会混在一起。
 struct TVSettingRow<Label: View>: View {
+    var isSelected = false
     let action: () -> Void
     @ViewBuilder var label: () -> Label
 
@@ -498,13 +501,23 @@ struct TVSettingRow<Label: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(focused ? TVTheme.surfaceBright : .clear)
+                    .fill(rowBackground)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(TVTheme.accent.opacity(isSelected && !focused ? 0.6 : 0), lineWidth: 2)
             )
             .contentShape(Rectangle())
         }
         .buttonStyle(TVPressButtonStyle())
         .focused($focused)
         .animation(TVTheme.focusAnimation, value: focused)
+    }
+
+    private var rowBackground: Color {
+        if focused { return TVTheme.surfaceBright }
+        if isSelected { return TVTheme.accent.opacity(0.16) }
+        return .clear
     }
 }
 

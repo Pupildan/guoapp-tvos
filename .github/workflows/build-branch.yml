@@ -1,0 +1,70 @@
+name: Build tvOS packages (branch)
+
+# 分支构建：不发布 Release，只把未签名 IPA 作为 Artifact 上传，方便在合入 main 前先验证。
+# 两个版本都构建：真果鉴（全部站源）与火龙果短剧（仅红果）。在 Actions 页手动触发即可。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tvos-branch-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GOPROXY: https://proxy.golang.org,direct
+  GOSUMDB: sum.golang.org
+
+jobs:
+  tvos:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: zhenguojian
+            arguments: '--all-sources'
+          - edition: hongguojian
+            arguments: ''
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Go 核心在上游 submodule（upstream/native），需拉取子模块才能构建。
+          submodules: recursive
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: upstream/native/go.mod
+          cache-dependency-path: upstream/native/go.sum
+      - name: Check Xcode and Go
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcode-select -p
+          xcodebuild -version
+          xcrun --sdk appletvos --show-sdk-path
+          xcrun --sdk appletvos --find clang
+          go version
+      - name: Build unsigned tvOS package
+        run: python scripts/build_tvos.py ${{ matrix.arguments }}
+      - name: Rename artifact with version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(cat VERSION)
+          mkdir -p upload
+          for f in dist/tvos/*-tvos-unsigned.ipa; do
+            cp "$f" "upload/$(basename "$f" | sed "s/-tvos-unsigned/-${version}-tvos-unsigned/")"
+          done
+          ls -l upload
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.edition }}-tvos-unsigned
+          path: upload/*
+          if-no-files-found: error
+          retention-days: 14
