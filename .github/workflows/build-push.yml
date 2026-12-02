@@ -9,6 +9,8 @@ on:
     paths-ignore:
       - '**.md'
       - 'docs/**'
+  # 允许手动/API 触发：排队卡死时可以不靠 push 重新出包。
+  workflow_dispatch:
 
 permissions:
   contents: read
