@@ -2,6 +2,10 @@
 
 每个版本一节，标题为 `VERSION` 中的完整版本号。发布工作流会把对应一节写入 GitHub Release 说明。
 
+## 2.68
+
+- 同步上游核心到 Xanerix/guoapp `ed104a3`（feat(module): 新增模块 API v2 双档动态域名与全版本重定向校验）。本次仅更新 Go 核心（submodule 指针），tvOS 应用代码无改动。
+
 ## 2.67
 
 - 同步上游核心到 Xanerix/guoapp `d5bc4b4`（feat(release): 新增 AltStore / SideStore 更新源（#317））。本次仅更新 Go 核心（submodule 指针），tvOS 应用代码无改动。
