@@ -2,6 +2,10 @@
 
 每个版本一节，标题为 `VERSION` 中的完整版本号。发布工作流会把对应一节写入 GitHub Release 说明。
 
+## 2.69
+
+- 同步上游核心到 Xanerix/guoapp `528ae30`（perf: 进一步优化全链路性能并修复并发落盘、缓存与播控状态问题）。本次仅更新 Go 核心（submodule 指针），tvOS 应用代码无改动。
+
 ## 2.68
 
 - 同步上游核心到 Xanerix/guoapp `ed104a3`（feat(module): 新增模块 API v2 双档动态域名与全版本重定向校验）。本次仅更新 Go 核心（submodule 指针），tvOS 应用代码无改动。
