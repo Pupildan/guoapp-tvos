@@ -2,6 +2,10 @@
 
 每个版本一节，标题为 `VERSION` 中的完整版本号。发布工作流会把对应一节写入 GitHub Release 说明。
 
+## 2.72
+
+- 同步上游核心到 Xanerix/guoapp `89177e8`（fix(danmaku): 无屏蔽词时隐藏已屏蔽计数提示并避免无效弹幕重建）。本次仅更新 Go 核心（submodule 指针），tvOS 应用代码无改动。
+
 ## 2.71
 
 - 同步上游核心到 Xanerix/guoapp `349cc31`（feat(player,search): 新增按剧跳过片头片尾与按分类搜索支持（#344、#350））。本次仅更新 Go 核心（submodule 指针），tvOS 应用代码无改动。
