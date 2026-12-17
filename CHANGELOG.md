@@ -2,6 +2,10 @@
 
 每个版本一节，标题为 `VERSION` 中的完整版本号。发布工作流会把对应一节写入 GitHub Release 说明。
 
+## 2.73
+
+- 同步上游核心到 Xanerix/guoapp `a82a327`（docs: 红果弹幕表情已通过实机验证，移除开发快照标记（#361））。本次仅更新 Go 核心（submodule 指针），tvOS 应用代码无改动。
+
 ## 2.72
 
 - 同步上游核心到 Xanerix/guoapp `89177e8`（fix(danmaku): 无屏蔽词时隐藏已屏蔽计数提示并避免无效弹幕重建）。本次仅更新 Go 核心（submodule 指针），tvOS 应用代码无改动。
